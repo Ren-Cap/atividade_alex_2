@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Funcionário</title>
+</head>
+
+<body>
+    <h1>Login Funcionário</h1>
+    <p>Digite seu nome de usuário e senha:</p>
+    <p>Nome de usuário: <input id="Usuario" type="text" placeholder="Usuário" /></p>
+    <p>Senha: <input id="Senha" type="password" placeholder="Senha" /></p> <button onclick="login()">Entrar</button>
+    <div id="resultado"></div>
+    <script>
+        let tentativas = 0;
+
+        function login() {
+            const NomeUsu = document.getElementById('Usuario').value;
+            const Senha = document.getElementById('Senha').value;
+            const resultado = document.getElementById('resultado');
+
+            if (tentativas >= 3) {
+                resultado.innerHTML = "Sua conta está bloqueada por enquanto.";
+                return;
+            }
+
+            if (NomeUsu === "Renan" && Senha === "123") {
+                resultado.innerHTML = "Bem vindo, " + NomeUsu;
+                tentativas = 0;
+            } else {
+                tentativas++;
+                resultado.innerHTML = "Nome de usuário ou senha incorretos.";
+
+                if (tentativas >= 3) {
+                    alert("Limite de tentativas atingido, sua conta foi bloqueada por enquanto, tente novamente mais tarde.");
+                    resultado.innerHTML = "Sua conta está bloqueada por enquanto.";
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

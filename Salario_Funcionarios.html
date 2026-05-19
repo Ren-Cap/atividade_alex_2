@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bônus do Funcionário</title>
+</head>
+
+<body>
+    <h1>Salário do Funcionário</h1>
+    <p>Digite o valor de tarefas feitas por cada funcionário:</p>
+    <p>Quantidade de tarefas concluídas: <input id="QuatTarefa1" type="number" min="0" placeholder="Valor" /></p>
+    <button onclick="verificarbônus()">Calcular bônus</button>
+    <div id="resultado"></div>
+
+    <script>
+        function verificarbônus() {
+            const tarefas = Number(document.getElementById('QuatTarefa1').value);
+            const salariofixo = 1200;
+            const resultado = document.getElementById('resultado');
+            let bonus = 0;
+
+            if (tarefas > 5 && tarefas < 11) {
+                bonus = 100;
+            }
+            else {
+                if (tarefas > 10) {
+                    bonus = 360;
+                }
+                else {
+                    if (tarefas <= 5) {
+                        bonus = 0;
+                    }
+                }
+            }
+
+            const pagamentoTotal = salariofixo + bonus;
+            let texto = 'Tarefas Completas: ' + tarefas + '<br>';
+
+            if (bonus === 100) {
+                texto += 'Você ganhou bônus de R$100,00<br>';
+            } else if (bonus === 360) {
+                texto += 'Você ganhou bônus de 30%<br>';
+            } else {
+                texto += 'Não ganhou bônus<br>';
+            }
+
+            texto += 'Pagamento total: R$' + pagamentoTotal;
+            resultado.innerHTML = texto;
+        }
+
+    </script>
+</body>
+
+</html>
